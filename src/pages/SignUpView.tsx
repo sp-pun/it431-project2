@@ -37,45 +37,47 @@ export default function SignUpView({ setView }: Props) {
   }
 
   return (
-    <div>
-      <h1>Sign Up</h1>
-      {error && <p className="error">{error}</p>}
-      {message && <p style={{ color: 'var(--accent)' }}>{message}</p>}
+    <div className="auth-page">
+      <div className="auth-container">
+        <h1>Sign Up</h1>
+        {error && <p className="error">{error}</p>}
+        {message && <p className="auth-message">{message}</p>}
 
-      <form onSubmit={handleSubmit} style={{ maxWidth: 400 }}>
-        <label>
-          Email
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-        </label>
-        <label>
-          Password
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            minLength={6}
-            required
-          />
-        </label>
-        <button className="primary" type="submit" disabled={loading}>
-          {loading ? 'Creating account...' : 'Sign Up'}
-        </button>
-      </form>
+        <form onSubmit={handleSubmit}>
+          <label>
+            Email
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+          </label>
+          <label>
+            Password
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              minLength={6}
+              required
+            />
+          </label>
+          <button className="primary" type="submit" disabled={loading}>
+            {loading ? 'Creating account...' : 'Sign Up'}
+          </button>
+        </form>
 
-      <p style={{ marginTop: 16 }}>
-        Already have an account?{' '}
-        <button
-          onClick={() => setView('signin')}
-          style={{ padding: 0, border: 'none', color: 'var(--accent)', background: 'none', cursor: 'pointer' }}
-        >
-          Sign In
-        </button>
-      </p>
+        <p className="auth-link">
+          Already have an account?{' '}
+          <button
+            onClick={() => setView('signin')}
+            className="link-button"
+          >
+            Sign In
+          </button>
+        </p>
+      </div>
     </div>
   );
 }

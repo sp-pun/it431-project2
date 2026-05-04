@@ -19,23 +19,25 @@ export default function NavBar({ view, setView, user }: Props) {
 
   return (
     <nav className="nav">
-      {/* TODO: Replace with your app name. */}
-      <span className="brand">My App</span>
+      <span className="brand">Wanderlog</span>
 
       <button className={cls('home')} onClick={() => setView('home')}>
         Home
       </button>
       <button className={cls('list')} onClick={() => setView('list')}>
-        Products
+        Destinations
       </button>
 
-      <span className="spacer" />
-
       {user ? (
-        <>
-          <span style={{ color: 'var(--muted)' }}>{user.email}</span>
+        <div className="nav-user">
+          <span className="nav-user-status" title={user.email ?? 'Signed in'}>
+            Signed in
+          </span>
+          <span className="nav-user-email" title={user.email ?? ''}>
+            {user.email}
+          </span>
           <button onClick={handleSignOut}>Sign Out</button>
-        </>
+        </div>
       ) : (
         <>
           <button className={cls('signin')} onClick={() => setView('signin')}>

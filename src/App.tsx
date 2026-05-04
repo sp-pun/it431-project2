@@ -9,9 +9,7 @@ import SignInView from './pages/SignInView';
 import SignUpView from './pages/SignUpView';
 
 export default function App() {
-  // The current "page" is just a piece of state. This is the Option A
-  // navigation pattern from the Project 2 assignment: no router, just a
-  // conditional render keyed off a string.
+  // Navigation pattern: single view state, no router.
   const [view, setView] = useState<View>('home');
   const [user, setUser] = useState<User | null>(null);
 
@@ -32,7 +30,7 @@ export default function App() {
     <>
       <NavBar view={view} setView={setView} user={user} />
       <main>
-        {view === 'home' && <HomeView />}
+        {view === 'home' && <HomeView setView={setView} />}
         {view === 'list' && <ProductListView user={user} />}
         {view === 'signin' && <SignInView setView={setView} />}
         {view === 'signup' && <SignUpView setView={setView} />}
